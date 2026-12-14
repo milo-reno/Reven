@@ -7,6 +7,10 @@
 workspace/
 *.log
 raw_runs/
+dsh-ctf-mode/archive/
+dsh-ctf-mode/evidence/
+dsh-ctf-mode/exp/
+dsh-ctf-mode/raw_runs/
 
 # Python
 __pycache__/

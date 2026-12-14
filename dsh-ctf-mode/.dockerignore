@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.lab/logs/
+exp/_runs*/
+node_modules/
+.git/

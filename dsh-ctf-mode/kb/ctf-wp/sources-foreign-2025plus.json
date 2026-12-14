@@ -1,0 +1,551 @@
+{
+ "note": "2025+ 国外 WP（第三批）：URL 带年份的可靠清单 + 无年份硬赛事路径（发布日期红线由 wpfetch --min-year 2025 判）",
+ "sources": [
+  {
+   "url": "https://blog.huli.tw/2026/06/23/learn-network-from-attack-dns/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.huli.tw/2026/05/25/en/dive-into-npm-supply-chain-attack/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.huli.tw/2026/04/18/en/ai-reverse-engineering-op/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "reverse",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.huli.tw/2026/03/19/en/coupang-insider-kms-and-jwt/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.huli.tw/2026/03/01/en/reverse-engineering-with-ai-ghidra-mcp/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "reverse",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.huli.tw/2025/11/16/en/learn-advanced-javascript-from-react/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.huli.tw/2025/03/16/en/vscode-material-theme-is-not-a-malware/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "reverse",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.huli.tw/2025/09/27/en/chrome-built-in-prompt-api/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.huli.tw/2025/09/15/en/xss-without-semicolon-and-parentheses/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "web",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.huli.tw/2025/04/23/en/everyone-need-a-http-proxy-to-debug/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.huli.tw/2025/01/06/en/navigator-sendbeacon-64kib-and-source-code/",
+   "event": "blog.huli.tw/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.hamayanhamayan.com/entry/2025/10/26/094708",
+   "event": "blog.hamayanhamayan.com/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.hamayanhamayan.com/entry/2025/10/22/222504",
+   "event": "blog.hamayanhamayan.com/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://ptr-yudai.hatenablog.com/entry/2025/04/22/145743",
+   "event": "ptr-yudai.hatenablog.com/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.bi0s.in/2025/09/01/Web/SFS_V1-bi0sCTF20252025/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "web",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.bi0s.in/2025/07/17/RE/avernos-bi0sCTF2025/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "reverse",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.bi0s.in/2025/06/13/Pwn/UninitializedVM-bi0sCTF2025/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "pwn",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.bi0s.in/2026/03/20/Misc/Year-in-Review-2025/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.bi0s.in/2025/03/06/Misc/Year-in-Review-2024/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.bi0s.in/2025/07/14/Misc/DontWhisper-bi0sCTF2025/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.bi0s.in/2026/08/25/Hardware/BLE_CTF_Infinity_Writeup_BIOS/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "reverse",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.bi0s.in/2026/06/11/Crypto/minervas-stopwatch-TJCTF2026/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.bi0s.in/2026/02/16/Crypto/ttyspin-LACTF-2026/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.bi0s.in/2025/12/26/Crypto/m4c&ch3353-backdoorCTF2025/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "crypto",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.bi0s.in/2025/06/13/Crypto/Elliptic-Curves/LikePRNGStoHeaven-bi0sCTF2025/",
+   "event": "blog.bi0s.in/2025+",
+   "dir": "crypto",
+   "year": "2025"
+  },
+  {
+   "url": "https://downunderctf.com/blog/2025/infra-writeup/",
+   "event": "downunderctf.com/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.arkark.dev/2025/05/30/alpaca-mark",
+   "event": "blog.arkark.dev/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.arkark.dev/2025/09/08/asisctf-quals",
+   "event": "blog.arkark.dev/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.arkark.dev/2025/12/26/etag-length-leak",
+   "event": "blog.arkark.dev/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.arkark.dev/2026/03/08/seccon-finals",
+   "event": "blog.arkark.dev/2025+",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://www.willsroot.io/2025/09/ksmbd-0-click.html",
+   "event": "www.willsroot.io/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://www.willsroot.io/2025/09/syz-summer-2025.html",
+   "event": "www.willsroot.io/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://github.com/n132/2026/02/11/Make-USB-OS.html",
+   "event": "n132.github.io/2025+",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://github.com/n132/2025/12/21/CFI.html",
+   "event": "n132.github.io/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://github.com/n132/2025/12/20/Slow-Syzkalls-Locator.html",
+   "event": "n132.github.io/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://github.com/n132/2025/09/01/CorCTF-2025.html",
+   "event": "n132.github.io/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://github.com/n132/2025/07/10/How-to-patch-a-linux-kernel-bug.html",
+   "event": "n132.github.io/2025+",
+   "dir": "pwn",
+   "year": "2025"
+  },
+  {
+   "url": "https://kileak.github.io/ctf/2025/blitz2025-shellphobia/",
+   "event": "kileak.github.io/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://kileak.github.io/ctf/2025/blitz2025-ropphobia/",
+   "event": "kileak.github.io/2025+",
+   "dir": "misc",
+   "year": "2025"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/baby-talk/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/bad-jwt/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/teamitaly-ctf/big-rsa/",
+   "event": "7rocky/teamitaly-ctf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/hitcon-ctf/careless-padding/",
+   "event": "7rocky/hitcon-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/cryptography-1-2-3/",
+   "event": "7rocky/sekaictf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/plaid-ctf/dhcppp/",
+   "event": "7rocky/plaid-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/eyes/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/fizzbuzz100/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/fizzbuzz101/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/fizzbuzz102/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/funnylogin/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/noisy-crc/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/oboe/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/plaid-ctf/paranormial-commitment-scheme/",
+   "event": "7rocky/plaid-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/plai_n_rsa/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/play-to-earn/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/balsn-ctf/prime/",
+   "event": "7rocky/balsn-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/qcg-k/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/readme-2023/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/rop-2.35/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/rps-casino/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/rsa-4.0/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/teamitaly-ctf/scrambled-pizzeria/",
+   "event": "7rocky/teamitaly-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/hitcon-ctf/share/",
+   "event": "7rocky/hitcon-ctf",
+   "dir": "reverse",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/sickle/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/speedpwn/",
+   "event": "7rocky/sekaictf",
+   "dir": "pwn",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/two-wrongs/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/balsn-ctf/web3/",
+   "event": "7rocky/balsn-ctf",
+   "dir": "web",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/winter/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/yaonet/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/%E3%81%AF%E3%82%84%E3%81%B6%E3%81%95/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/dicectf/baby-talk/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/teamitaly-ctf/big-rsa/",
+   "event": "7rocky/teamitaly-ctf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/hitcon-ctf/careless-padding/",
+   "event": "7rocky/hitcon-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/sekaictf/cryptography-1-2-3/",
+   "event": "7rocky/sekaictf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/plaid-ctf/dhcppp/",
+   "event": "7rocky/plaid-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/dicectf/funnylogin/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/sekaictf/noisy-crc/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/dicectf/oboe/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/plaid-ctf/paranormial-commitment-scheme/",
+   "event": "7rocky/plaid-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/sekaictf/play-to-earn/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/balsn-ctf/prime/",
+   "event": "7rocky/balsn-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/dicectf/rps-casino/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/teamitaly-ctf/scrambled-pizzeria/",
+   "event": "7rocky/teamitaly-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/hitcon-ctf/share/",
+   "event": "7rocky/hitcon-ctf",
+   "dir": "reverse",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/sekaictf/speedpwn/",
+   "event": "7rocky/sekaictf",
+   "dir": "pwn",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/balsn-ctf/web3/",
+   "event": "7rocky/balsn-ctf",
+   "dir": "web",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/dicectf/winter/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/dicectf/yaonet/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/sekaictf/%E3%81%AF%E3%82%84%E3%81%B6%E3%81%95/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/ctf/other/sekaictf/%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  }
+ ]
+}

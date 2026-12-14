@@ -1,0 +1,15 @@
+{
+  "name": "dsh-ctf-mode",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CTF 解题模式（DSH agent preset bundle）：persona + 内建 11 篇模块知识库（refs）+ 作战手册 ctf-playbook。",
+  "scripts": {
+    "test": "node bin/selftest.mjs --quick --full"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

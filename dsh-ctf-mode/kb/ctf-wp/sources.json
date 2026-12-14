@@ -1,0 +1,195 @@
+{
+  "note": "2025+ 国内 CTF WP 来源清单（wpfetch 的输入）。日期红线在抓取阶段按页面发布日期判（--min-year 2025）。",
+  "sources": [
+    {
+      "url": "https://www.cnblogs.com/LAMENTXU/articles/19156437",
+      "event": "2025强网杯",
+      "dir": "web"
+    },
+    {
+      "url": "https://bili33.top/posts/DASCTF-2025-First-Half-Writeup/",
+      "event": "DASCTF2025上半年",
+      "dir": "web"
+    },
+    {
+      "url": "https://blog.xmcve.com/2025/01/19/%E8%A5%BF%E6%B9%96%E8%AE%BA%E5%89%91-2025-Writeup/",
+      "event": "2025西湖论剑",
+      "dir": "web"
+    },
+    {
+      "url": "https://mak4r1.com/write-ups/2025%E5%9B%BD%E8%B5%9B%E5%8D%8A%E5%86%B3%E8%B5%9Bawdp-timecapsule%E5%AE%8C%E6%95%B4%E9%A2%98%E8%A7%A3/",
+      "event": "2025国赛半决赛awdp",
+      "dir": "web"
+    },
+    {
+      "url": "https://zephyr369.online/ciscn2025/",
+      "event": "2025长城杯CISCN半决赛",
+      "dir": "web"
+    },
+    {
+      "url": "https://rocketma.dev/2025/03/19/semifinal/",
+      "event": "2025国赛长城杯半决赛",
+      "dir": "web"
+    },
+    {
+      "url": "https://www.cnblogs.com/r-b-p/p/18778871",
+      "event": "2025长城杯半决赛awdp",
+      "dir": "pwn"
+    },
+    {
+      "url": "https://www.ctfiot.com/267359.html",
+      "event": "2025蓝桥杯决赛",
+      "dir": "misc"
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1683625",
+      "event": "2025蓝桥杯省赛",
+      "dir": "reverse"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/761da51/",
+      "event": "2025西湖论剑Misc",
+      "dir": "misc"
+    },
+    {
+      "url": "https://www.cnblogs.com/ziranziran/p/19493720",
+      "event": "2025羊城杯mvmps",
+      "dir": "pwn"
+    },
+    {
+      "url": "https://ctf.njupt.edu.cn/archives/473",
+      "event": "2025网鼎杯X1cT34m",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.s1um4i.com/",
+      "event": "S1uM4i战队",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/",
+      "event": "星盟安全团队",
+      "dir": "collections"
+    },
+    {
+      "url": "https://hello-ctf.com/sidebar/archives.html",
+      "event": "历届国内赛附件归档",
+      "dir": "collections"
+    },
+    {
+      "url": "https://ghproxy.net/https://raw.githubusercontent.com/ffffffff0x/1earn/master/1earn/Security/CTF/CTF.md",
+      "event": "1earn-CTF资源汇总",
+      "dir": "collections"
+    },
+    {
+      "url": "https://ghproxy.net/https://raw.githubusercontent.com/CTF-Archives/2025-qwbs9-quals/main/README.md",
+      "event": "2025强网杯9归档",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2026/06/15/SCTF2026-Writeup/",
+      "event": "2026SCTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2026/03/17/SUCTF2026-Writeup/",
+      "event": "2026SUCTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2026/01/27/LilacCTF-2026-Writeup/",
+      "event": "2026LilacCTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2025/11/18/RCTF2025-Writeup/",
+      "event": "2025RCTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2025/10/20/%E5%BC%BA%E7%BD%91%E6%9D%AFS9-Polaris%E6%88%98%E9%98%9FWriteup/",
+      "event": "2025强网杯S9-Polaris",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2025/09/22/WMCTF2025-Writeup/",
+      "event": "2025WMCTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2025/07/15/L3HCTF2025-Writeup/",
+      "event": "2025L3HCTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2025/06/10/OpenHarmonyCTF2025-Writeup/",
+      "event": "2025OpenHarmonyCTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2025/06/02/D3CTF2025-Writeup/",
+      "event": "2025D3CTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://blog.xmcve.com/2025/04/27/ACTF2025-Writeup/",
+      "event": "2025ACTF",
+      "dir": "collections"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/8bf5633/",
+      "event": "2025鹏城杯",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/380aa02/",
+      "event": "2025古剑山网络攻防",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/353513a/",
+      "event": "2025强网拟态线下决赛",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/8582ff7/",
+      "event": "2025浙江省大学生网安赛",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/bfeb088/",
+      "event": "2025台州市网络安全大赛",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/02298dd/",
+      "event": "2025华为杯研究生网安实网对抗",
+      "dir": "web"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/16c4937/",
+      "event": "2025振兴杯江西省赛",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/49bdad5/",
+      "event": "2025工业信息安全技能大赛",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/443835e/",
+      "event": "2025TSCTF-J",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/58b2135/",
+      "event": "2025泰山杯线下决赛",
+      "dir": "misc"
+    },
+    {
+      "url": "https://goodlunatic.github.io/posts/59dcb62/",
+      "event": "2026楚慧杯湖北",
+      "dir": "misc"
+    }
+  ]
+}

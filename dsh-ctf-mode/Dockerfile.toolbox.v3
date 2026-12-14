@@ -1,0 +1,95 @@
+# my-agent:v3 —— v2 之上补齐"全部"：radare2 / Ghidra / jadx / one_gadget / seccomp-tools / angr / pwninit / ROPgadget / frida
+# 一次性把 pwn + 逆向需要的都塞进来。打进来的二进制都在下面注明来源，便于复现。
+FROM my-agent:v2
+
+ENV TERM=xterm \
+    PYTHONUNBUFFERED=1
+
+USER root
+
+# ---------- 1) radare2 5.9.8 ----------
+# Debian bookworm 仓库没有 radare2；GitHub 直连不通，走 gh-proxy 取官方 release deb。
+# 实测在 bookworm 上零额外依赖（只有 glibc），直接 dpkg -i 即可。
+COPY radare2_598.deb /tmp/
+RUN set -eux; \
+    dpkg -i /tmp/radare2_598.deb; \
+    rm -f /tmp/radare2_598.deb; \
+    r2 -v | head -1
+
+# ---------- 2) Ruby 侧：one_gadget / seccomp-tools ----------
+# rubygems.org 不通、build 里 gem install 会空转，所以 .gem 先在宿主下好再 --local 装。
+# 依赖闭包：one_gadget→elftools→bindata；seccomp-tools→os
+COPY gems/ /tmp/gems/
+RUN set -eux; \
+    for g in bindata-2.5.1 elftools-1.3.0 os-1.1.4 one_gadget-1.10.0 seccomp-tools-1.6.1; do \
+      gem install --local "/tmp/gems/$g.gem" --no-document; \
+    done; \
+    rm -rf /tmp/gems; \
+    one_gadget --version; seccomp-tools --version
+
+# ---------- 3) JDK 21 + jadx + Ghidra ----------
+# Ghidra 11.2.x 的 Ghidra/application.properties 里写死 application.java.min=21，
+# bookworm 仓库最高只有 openjdk-17；trixie 的 openjdk-21 .deb 在 bookworm 上依赖不了（apt -f 直接把它删了）。
+# 所以直接上 Adoptium Temurin 21 的自包含 tarball（走 gh-proxy）。
+RUN set -eux; \
+    sed -i -e 's#http://deb.debian.org/debian#http://mirrors.ustc.edu.cn/debian#g' \
+           -e 's#http://security.debian.org/debian-security#http://mirrors.ustc.edu.cn/debian-security#g' \
+           /etc/apt/sources.list.d/debian.sources; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends unzip; \
+    rm -rf /var/lib/apt/lists/*
+
+COPY jdk21.tar.gz /tmp/
+RUN set -eux; \
+    tar -xzf /tmp/jdk21.tar.gz -C /opt; \
+    rm -f /tmp/jdk21.tar.gz; \
+    mv /opt/jdk-21* /opt/jdk-21; \
+    /opt/jdk-21/bin/java -version 2>&1 | head -2
+
+ENV JAVA_HOME=/opt/jdk-21 \
+    PATH=/opt/jdk-21/bin:${PATH}
+
+COPY jadx.zip /tmp/
+RUN set -eux; \
+    mkdir -p /opt/jadx; \
+    unzip -q /tmp/jadx.zip -d /opt/jadx; \
+    rm -f /tmp/jadx.zip; \
+    j=$(find /opt/jadx -maxdepth 3 -type f -name jadx | head -1); \
+    chmod +x "$j" 2>/dev/null || true; \
+    ln -sf "$j" /usr/local/bin/jadx; \
+    jadx --version
+
+COPY ghidra.zip /tmp/
+RUN set -eux; \
+    mkdir -p /opt/ghidra; \
+    unzip -q /tmp/ghidra.zip -d /opt/ghidra; \
+    rm -f /tmp/ghidra.zip; \
+    h=$(find /opt/ghidra -maxdepth 4 -type f -name analyzeHeadless | head -1); \
+    chmod -R +x "$(dirname "$h")" 2>/dev/null || true; \
+    ln -sf "$h" /usr/local/bin/analyzeHeadless; \
+    g=$(find /opt/ghidra -maxdepth 3 -type f -name ghidraRun | head -1); \
+    if [ -n "$g" ]; then chmod +x "$g"; ln -sf "$g" /usr/local/bin/ghidraRun; fi; \
+    ls -d /opt/ghidra/*
+
+# ---------- 4) pwninit（patchelf/ld 一把梭） ----------
+COPY pwninit /usr/local/bin/pwninit
+RUN set -eux; chmod +x /usr/local/bin/pwninit; pwninit --version
+
+# ---------- 5) ROPgadget + frida（Python 侧补全） ----------
+RUN python3 -m pip install --no-cache-dir --break-system-packages \
+      -i https://mirrors.aliyun.com/pypi/simple/ ropgadget frida-tools
+
+# ---------- 6) angr（隔离 venv，别碰系统包） ----------
+# angr 9.2.213 要 pycparser~=3.0，但 3.1 的 CLexer.input 签名又变了 → 精确锁 3.0.0；
+# bitstring 5.x 去掉了 ConstBitStream，会把 pyvex 弄坏 → 锁 4.1.4。
+RUN set -eux; \
+    python3 -m venv /opt/angr; \
+    /opt/angr/bin/pip -q install --no-cache-dir -i https://mirrors.aliyun.com/pypi/simple/ \
+      "angr==9.2.213" "pycparser==3.0.0" "bitstring==4.1.4"; \
+    /opt/angr/bin/pip -q install --no-cache-dir -i https://mirrors.aliyun.com/pypi/simple/ unicorn==2.1.1 || true; \
+    /opt/angr/bin/python -c "import angr; print('angr', angr.__version__)"; \
+    printf '#!/bin/sh\nexec /opt/angr/bin/python "$@"\n' > /usr/local/bin/angr-python; \
+    chmod +x /usr/local/bin/angr-python; \
+    angr-python -c "import angr; print('angr-ok', angr.__version__)" 2>&1 | tail -1
+
+CMD ["node", "bin/selftest.mjs", "--quick"]

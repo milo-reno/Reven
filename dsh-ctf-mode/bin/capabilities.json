@@ -1,0 +1,309 @@
+{
+ "version": 1,
+ "updatedAt": "2026-11-13T11:45:00Z",
+ "note": "CTF 模式能力清单：canonical 是首选入口，legacy 只做兼容，adapter 是平台专用。",
+ "tools": [
+  {
+   "name": "selftest",
+   "path": "bin/selftest.mjs",
+   "category": "gate",
+   "status": "canonical",
+   "purpose": "语法/编码/核心工具自检",
+   "usage": "node bin\\selftest.mjs --quick"
+  },
+  {
+   "name": "ctf-run",
+   "path": "bin/ctf-run.mjs",
+   "category": "exec",
+   "status": "canonical",
+   "purpose": "Python 脚本统一入口（UTF-8/日志/计时）",
+   "usage": "node bin\\ctf-run.mjs <script.py> [args]"
+  },
+  {
+   "name": "triage",
+   "path": "bin/triage.py",
+   "category": "recon",
+   "status": "canonical",
+   "purpose": "附件指纹/类型/熵/建议路线",
+   "usage": "node bin\\ctf-run.mjs bin\\triage.py <file>"
+  },
+  {
+   "name": "ctfgrep",
+   "path": "bin/ctfgrep.mjs",
+   "category": "triage",
+   "status": "canonical",
+   "purpose": "附件先扫「像 flag 的串」（明文/赛事前缀/通用 xxx{}/base64 一层），只报候选",
+   "usage": "node bin\\ctfgrep.mjs <文件或目录> [--json] [--no-b64]"
+  },
+  {
+   "name": "kb",
+   "path": "bin/kb.mjs",
+   "category": "recon",
+   "status": "canonical",
+   "purpose": "本地 WP/手法检索",
+   "usage": "node bin\\kb.mjs search <词>"
+  },
+  {
+   "name": "bb",
+   "path": "bin/bb.mjs",
+   "category": "recon",
+   "status": "canonical",
+   "purpose": "死路黑板：check/digest/add",
+   "usage": "node bin\\bb.mjs digest --chal <qid>"
+  },
+  {
+   "name": "ctf-preflight",
+   "path": "bin/ctf-preflight.py",
+   "category": "recon",
+   "status": "canonical",
+   "purpose": "环境/工具/ WSL 预检",
+   "usage": "python bin\\ctf-preflight.py"
+  },
+  {
+   "name": "seat",
+   "path": "bin/seat.mjs",
+   "category": "control",
+   "status": "canonical",
+   "purpose": "开赛选靶：A 线脚速/B 线抢血",
+   "usage": "node bin\\seat.mjs [--from ...]",
+   "aliases": [
+    "选靶",
+    "rank"
+   ]
+  },
+  {
+   "name": "team",
+   "path": "bin/team.mjs",
+   "category": "control",
+   "status": "canonical",
+   "purpose": "子代理队列/在跑/收口台账",
+   "usage": "node bin\\team.mjs next --limit 6"
+  },
+  {
+   "name": "lookout",
+   "path": "bin/lookout.mjs",
+   "category": "control",
+   "status": "canonical",
+   "purpose": "30 秒巡检：STATE→inbox 事件",
+   "usage": "node bin\\lookout.mjs watch",
+   "aliases": [
+    "monitor",
+    "监工"
+   ]
+  },
+  {
+   "name": "case",
+   "path": "bin/case.mjs",
+   "category": "control",
+   "status": "canonical",
+   "purpose": "单题 casefile：show/resume/add",
+   "usage": "node bin\\case.mjs resume <qid> --root <workspace>",
+   "aliases": [
+    "casefile",
+    "resume"
+   ]
+  },
+  {
+   "name": "lab",
+   "path": "bin/lab.mjs",
+   "category": "exec",
+   "status": "canonical",
+   "purpose": "常驻会话（gdb/nc/REPL）",
+   "usage": "node bin\\lab.mjs start <name> -- <argv...>"
+  },
+  {
+   "name": "exp",
+   "path": "bin/exp.mjs",
+   "category": "exec",
+   "status": "canonical",
+   "purpose": "批量实验/并行假设",
+   "usage": "node bin\\exp.mjs --spec jobs.json --parallel 8"
+  },
+  {
+   "name": "decode",
+   "path": "bin/decode.mjs",
+   "category": "exec",
+   "status": "canonical",
+   "purpose": "多层自动解码 + 链路",
+   "usage": "node bin\\decode.mjs \"<text>\"",
+   "aliases": [
+    "解码",
+    "transform"
+   ]
+  },
+  {
+   "name": "dict",
+   "path": "bin/dict.mjs",
+   "category": "exec",
+   "status": "canonical",
+   "purpose": "本地字典库 list/path/grep",
+   "usage": "node bin\\dict.mjs path passwords/top-weak",
+   "aliases": [
+    "字典"
+   ]
+  },
+  {
+   "name": "ida",
+   "path": "bin/ida.mjs",
+   "category": "exec",
+   "status": "canonical",
+   "purpose": "IDA 批处理反编译/脚本",
+   "usage": "node bin\\ida.mjs decompile <binary>"
+  },
+  {
+   "name": "wsl",
+   "path": "bin/wsl.mjs",
+   "category": "exec",
+   "status": "canonical",
+   "purpose": "WSL 工具桥（ELF/pwn）",
+   "usage": "node bin\\wsl.mjs which gdb ROPgadget"
+  },
+  {
+   "name": "ctf",
+   "path": "D:/AI/dsh/ctf.mjs",
+   "category": "platform",
+   "status": "canonical",
+   "external": true,
+   "purpose": "平台主入口：probe/open/pull/attach/race/submit",
+   "usage": "node D:\\AI\\dsh\\ctf.mjs <cmd>",
+   "aliases": [
+    "platform",
+    "平台"
+   ]
+  },
+  {
+   "name": "cdpctl",
+   "path": "D:/AI/dsh/cdpctl.mjs",
+   "category": "platform",
+   "status": "canonical",
+   "external": true,
+   "purpose": "Chrome CDP 单步操作",
+   "usage": "node D:\\AI\\dsh\\cdpctl.mjs open <url>"
+  },
+  {
+   "name": "liveview",
+   "path": "D:/AI/dsh/liveview.mjs",
+   "category": "platform",
+   "status": "utility",
+   "external": true,
+   "purpose": "浏览器实时画面/题目表",
+   "usage": "node D:\\AI\\dsh\\liveview.mjs"
+  },
+  {
+   "name": "flagcheck",
+   "path": "bin/flagcheck_runner.py",
+   "category": "verify",
+   "status": "canonical",
+   "purpose": "flag 五检（长度/hex/ASCII/逐字）",
+   "usage": "node bin\\ctf-run.mjs bin\\flagcheck_runner.py <flag> --blob <file>"
+  },
+  {
+   "name": "submitgate",
+   "path": "bin/submitgate.mjs",
+   "category": "verify",
+   "status": "canonical",
+   "purpose": "每题提交停手闸/审计",
+   "usage": "node bin\\submitgate.mjs check --qid <qid>"
+  },
+  {
+   "name": "rate-gate",
+   "path": "bin/rate-gate.mjs",
+   "category": "verify",
+   "status": "canonical",
+   "purpose": "批量请求限速/熔断",
+   "usage": "node bin\\rate-gate.mjs <cmd>"
+  },
+  {
+   "name": "archive-evidence",
+   "path": "bin/archive-evidence.mjs",
+   "category": "archive",
+   "status": "canonical",
+   "purpose": "题目证据归档 zip",
+   "usage": "node bin\\archive-evidence.mjs --qid <qid>"
+  },
+  {
+   "name": "preflight",
+   "path": "bin/preflight.mjs",
+   "category": "gate",
+   "status": "canonical",
+   "purpose": "赛前体检：浏览器/WSL/字典/登录/提交入口",
+   "usage": "node bin\\preflight.mjs --url <平台URL>"
+  },
+  {
+   "name": "slot",
+   "path": "bin/slot.mjs",
+   "category": "control",
+   "status": "canonical",
+   "purpose": "容器槽位租约：acquire/release/status",
+   "usage": "node bin\\slot.mjs init --cap 3"
+  },
+  {
+   "name": "supervisor",
+   "path": "bin/supervisor.mjs",
+   "category": "control",
+   "status": "legacy",
+   "purpose": "旧 mtime 监工",
+   "replacedBy": "lookout",
+   "usage": "已被 lookout 取代"
+  },
+  {
+   "name": "browser",
+   "path": "bin/browser.mjs",
+   "category": "platform",
+   "status": "legacy",
+   "purpose": "旧浏览器守护封装",
+   "replacedBy": "cdpctl/ctf.mjs",
+   "usage": "改用 cdpctl.mjs 或 ctf.mjs"
+  },
+  {
+   "name": "submit",
+   "path": "bin/submit.mjs",
+   "category": "platform",
+   "status": "legacy",
+   "purpose": "旧提交脚本",
+   "replacedBy": "ctf.mjs submit",
+   "usage": "改用 ctf.mjs submit"
+  },
+  {
+   "name": "race",
+   "path": "bin/race.mjs",
+   "category": "platform",
+   "status": "adapter",
+   "purpose": "特定平台批量比赛流程",
+   "replacedBy": "ctf.mjs",
+   "usage": "平台专用，优先 ctf.mjs"
+  },
+  {
+   "name": "sus-bridge",
+   "path": "bin/sus-bridge.mjs",
+   "category": "platform",
+   "status": "adapter",
+   "purpose": "SUSCTF 桥接",
+   "usage": "SUSCTF 专用"
+  },
+  {
+   "name": "sus-tunnel",
+   "path": "bin/sus-tunnel.mjs",
+   "category": "platform",
+   "status": "adapter",
+   "purpose": "SUSCTF 隧道",
+   "usage": "SUSCTF 专用"
+  },
+  {
+   "name": "sus-chal",
+   "path": "bin/sus-chal.py",
+   "category": "platform",
+   "status": "adapter",
+   "purpose": "SUSCTF 拉题",
+   "usage": "SUSCTF 专用"
+  },
+  {
+   "name": "sus-submit",
+   "path": "bin/sus-submit.py",
+   "category": "platform",
+   "status": "adapter",
+   "purpose": "SUSCTF 提交",
+   "usage": "SUSCTF 专用"
+  }
+ ]
+}

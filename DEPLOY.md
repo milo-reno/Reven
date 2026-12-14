@@ -1,32 +1,57 @@
 # 部署与依赖
 
-本仓库是 **ctfa 编排层源码**。运行时依赖三块外部资产（按本机绝对路径引用，见 `config.yaml`）：
+本仓库 = **ctfa 编排层源码 + CTF 一把梭 bundle + 平台宿主脚本**。
 
-| 依赖 | 默认位置 | 说明 |
-|---|---|---|
-| CTF 一把梭 bundle | `D:\AI\dsh\dsh-ctf-mode\` | 工具脚本（bin/55 个）、题型卡（prompts/13 篇）、角色卡（roles/）、知识库（kb/）、参考（refs/）、字典（dicts/）。**不随本仓库分发**（含第三方 WP 收录，版权归原作者，仅限本机离线使用） |
-| 平台宿主脚本 | `D:\AI\dsh\ctf.mjs`（+ cdpctl.mjs、liveview.mjs） | CDP 浏览器驱动的平台适配器（nssctf/ctfd/gzctf/generic）。需支持 `CTF_CDP` 环境变量覆盖端口 |
-| 全量 Python venv | `D:\AI\dsh\ctf-venv\` | pwntools / z3 / pycryptodome / gmpy2 / sympy / capstone / ropper / PIL / numpy / PyMuPDF / volatility3 / sqlmap |
+| 仓库内目录 | 内容 |
+|---|---|
+| `ctfa/` `static/` `tools/` | 编排层（Python + 单文件 Web 控制台） |
+| `dsh-ctf-mode/` | 模式 bundle：工具脚本（`bin/` 55 个零依赖 node）、题型卡（`prompts/` 13 篇）、角色卡（`roles/`）、知识库（`kb/`）、参考（`refs/`）、字典（`dicts/` 17 个） |
+| `host/` | 平台宿主脚本 `ctf.mjs`（nssctf/ctfd/gzctf/generic 适配器）+ `cdpctl.mjs` + `liveview.mjs` |
 
-## 部署步骤
+**运行环境**：Python 3.10+、Node.js ≥ 18、Edge 或 Chrome；以及一个全量解题用 Python venv（pwntools / z3 / pycryptodome / gmpy2 / sympy / capstone / ropper / PIL / numpy / PyMuPDF / volatility3 / sqlmap），不随仓库分发，自行创建。
 
-1. **Python 3.10+ / Node.js ≥ 18 / Edge 或 Chrome**
-2. 编排层依赖：`pip install -r requirements.txt`
-3. 密钥：`copy .env.example .env`，填写所用 provider 的 key（如 `DEEPSEEK_API_KEY=`）
-4. 修改 `config.yaml` 中 `mode_root` / `ctf_mjs` / `venv_python` 三个路径指向你的实际位置
-5. 启动：`python -m ctfa.cli serve` → http://127.0.0.1:8600
+## 部署步骤（方式 A：路径兼容，推荐）
+
+`config.yaml` 与 bundle 内脚本按 `D:\AI\dsh\...` 绝对路径引用。保持该路径即可零修改：
+
+```bash
+# 1. 克隆
+git clone https://github.com/milo-reno/dsh-renoctf.git
+# 2. 归位（按原路径）
+#    - dsh-ctf-mode/  →  D:\AI\dsh\dsh-ctf-mode\
+#    - host/*.mjs     →  D:\AI\dsh\
+#    - 其余（ctfa/、config.yaml 等）→ D:\ctf\ctfagent\
+# 3. venv（二选一）
+python -m venv D:\AI\dsh\ctf-venv
+D:\AI\dsh\ctf-venv\Scripts\pip install pwntools z3-solver pycryptodome gmpy2 sympy capstone ropper pillow numpy pymupdf py7zr sqlmap volatility3 zstandard
+# 或改 config.yaml: venv_python 指向你自己的 python
+# 4. 编排层依赖 + 密钥
+cd D:\ctf\ctfagent && pip install -r requirements.txt
+copy .env.example .env        # 填 provider key（如 DEEPSEEK_API_KEY=）
+# 5. 启动
+python -m ctfa.cli serve      # http://127.0.0.1:8600
+```
+
+## 方式 B：自定义路径
+
+改 `config.yaml` 的 `mode_root` / `ctf_mjs` / `venv_python` 三个字段，并**全局替换 bundle 内硬编码路径**（`prompts/`、`roles/`、`bin/` 里写死了 `D:\AI\dsh\dsh-ctf-mode`）：
+
+```bash
+# Git Bash
+grep -rl "D:\\\\AI\\\\dsh\\\\dsh-ctf-mode" dsh-ctf-mode | xargs sed -i 's|D:\\\\AI\\\\dsh\\\\dsh-ctf-mode|<你的新路径>|g'
+```
 
 ## 首次使用（平台登录）
 
-ctfa 的受控浏览器使用独立 profile（`~/.dsh/mcp-chrome`），与你的日常浏览器登录态**不互通**：
+ctfa 的受控浏览器使用独立 profile（`~/.dsh/mcp-chrome`），与日常浏览器登录态**不互通**：
 
 1. 控制台填平台 URL → 点「🌐 浏览器」→ 在弹出的窗口登录平台
-2. 点「✓ 检查登录」确认（会显示受控浏览器实时截图与登录判定）
+2. 点「✓ 检查登录」确认（显示受控浏览器实时截图与登录判定）
 3. 点「▶ 开始」
 
 ## 常见问题
 
-- **拉不到题**：先点「✚ 自检」——检查受控浏览器（CDP 端口）/ 页面 target / cookie 备份 / ctf.mjs 是否就绪；未登录时 race 会逐题磨登录页，控制台会报错提示
+- **拉不到题**：先点「✚ 自检」——检查受控浏览器（CDP 端口 / 页面 target）/ cookie 备份 / ctf.mjs 就绪状态；未登录时 race 会逐题磨登录页，控制台会报错提示
 - **9222 端口被占用**：默认改用 9335（`config.yaml: cdp_port`），通过 `CTF_CDP` 环境变量传给 ctf.mjs
 - **浏览器后台无响应**：启动参数已禁用 Edge 标签睡眠；若仍异常，重启受控浏览器
 
@@ -37,4 +62,7 @@ ctfa 的受控浏览器使用独立 profile（`~/.dsh/mcp-chrome`），与你的
 ## 许可与合规
 
 - 仅用于你**有权参加且允许自动化**的 CTF 比赛/训练平台
-- 模式 bundle 的 `kb/ctf-wp` 内容版权归原作者，仅限本机离线查阅，不得再分发或用于训练
+- `kb/ctf-wp`（337 篇公开 WP 收录）：版权归原作者，仅限本机离线查阅，不得再分发或用于训练
+- `kb/own`（本队历史 WP 与手法沉淀）：外发前自行评估
+- `refs/`：MIT，可自由分发
+

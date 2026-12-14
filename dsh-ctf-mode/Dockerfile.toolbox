@@ -1,0 +1,59 @@
+# my-agent:v2 —— 在 v1（bundle 镜像）之上叠一层 pwn / reverse 工具链
+# 说明：Debian bookworm 里没有 radare2 / rizin / ghidra / jadx；
+#       GitHub release 资产在这台机器上被墙（raw 走 ghproxy 能过，release 不行），
+#       所以反编译本体不进镜像，静态侧靠 capstone/keystone/unicorn/pwntools ELF + objdump/gdb 反汇编。
+#       要 Ghidra 就在宿主 / WSL 里用（你的 kali 里已经有）。
+FROM my-agent:latest
+
+LABEL org.opencontainers.image.title="my-agent-toolbox" \
+      org.opencontainers.image.description="dsh-ctf-mode bundle + pwn/RE 工具链：pwntools、gdb+gef、qemu-user、multilib、one_gadget、seccomp-tools、apktool" \
+      org.opencontainers.image.version="2.0.0"
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    TERM=xterm
+
+# 1) 系统工具链（含 i386 多架构，32 位 pwn 必需）
+RUN set -eux; \
+    sed -i -e 's#http://deb.debian.org/debian#http://mirrors.ustc.edu.cn/debian#g' \
+           -e 's#http://security.debian.org/debian-security#http://mirrors.ustc.edu.cn/debian-security#g' \
+           /etc/apt/sources.list.d/debian.sources; \
+    dpkg --add-architecture i386; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        gdb gdbserver gcc g++ gcc-multilib g++-multilib make cmake pkg-config \
+        python3-dev ruby ruby-dev \
+        patchelf binutils libc6-dbg libc6-dbg:i386 socat strace ltrace \
+        qemu-user qemu-user-static \
+        libc6:i386 libstdc++6:i386 zlib1g:i386 \
+        binwalk apktool openjdk-17-jre-headless \
+        vim-tiny less; \
+    rm -rf /var/lib/apt/lists/*
+
+# 2) Python 侧：pwn + 密码 + 符号执行
+RUN python3 -m pip install --no-cache-dir --break-system-packages \
+      -i https://mirrors.aliyun.com/pypi/simple/ \
+      pwntools z3-solver gmpy2 pycryptodome pyelftools \
+      ropper capstone unicorn keystone-engine requests
+
+# angr 不进镜像：angr 9.2.213 要 pycparser~=3.0，而它的 CLexer.input(text, filename) 调用
+# 在 pycparser 2.x / 3.x 下都炸（实测两版都 import 失败），还会把 bitstring 顶到 5.0 顺手弄坏 pyvex。
+# 要 angr 就单独建 venv：python3 -m venv /opt/angr && /opt/angr/bin/pip install angr
+
+# 3) Ruby 侧 one_gadget / seccomp-tools：暂缺
+#    实测 rubygems.org 直连不通；阿里镜像在家用机 700KB/s 能拉 index，但 build 容器里
+#    gem install 卡死 10 分钟无输出。要的话在宿主下 .gem 再 COPY 进来本地装，
+#    或者直接 `gem install --local /tmp/*.gem`。当前用 pwntools libcdb / ropper 顶上。
+
+# 4) gdb 增强 gef（raw 走 ghproxy）
+RUN set -eux; \
+    mkdir -p /opt/gef; \
+    for i in 1 2 3; do \
+      curl -fsSL -m 120 -o /opt/gef/gef.py \
+        https://ghproxy.net/https://raw.githubusercontent.com/hugsy/gef/main/gef.py && break || sleep 3; \
+    done; \
+    test -s /opt/gef/gef.py; \
+    printf 'source /opt/gef/gef.py\n' > /root/.gdbinit; \
+    printf 'source /opt/gef/gef.py\n' > /etc/gdb/gdbinit
+
+CMD ["node", "bin/selftest.mjs", "--quick"]

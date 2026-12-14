@@ -1,0 +1,4 @@
+<?
+$filename = "/tmp/flag";
+$content = trim(file_get_contents($filename));
+?>HACK!!

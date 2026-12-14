@@ -1,0 +1,5 @@
+# 仓库内统一 LF：本机 core.autocrlf=true 会把检出变 CRLF，历史上有过 .bak-crlf-fix 的教训
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf

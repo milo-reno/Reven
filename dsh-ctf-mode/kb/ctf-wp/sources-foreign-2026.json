@@ -1,0 +1,185 @@
+{
+ "note": "国外硬题来源（2026-10-14 由 wpforeign 扩源：ctftime 池子只有 28 条且一半是同一作者的合集页）",
+ "sources": [
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/balsn-ctf/",
+   "event": "7rocky/balsn-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/balsn-ctf/prime/",
+   "event": "7rocky/balsn-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/eyes/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/corctf/fizzbuzz100/",
+   "event": "7rocky/corctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/baby-talk/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/funnylogin/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/dicectf/oboe/",
+   "event": "7rocky/dicectf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/hitcon-ctf/",
+   "event": "7rocky/hitcon-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/hitcon-ctf/careless-padding/",
+   "event": "7rocky/hitcon-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/hitcon-ctf/share/",
+   "event": "7rocky/hitcon-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/plaid-ctf/",
+   "event": "7rocky/plaid-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/plaid-ctf/dhcppp/",
+   "event": "7rocky/plaid-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/plaid-ctf/paranormial-commitment-scheme/",
+   "event": "7rocky/plaid-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/bad-jwt/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/seccon-ctf/plai_n_rsa/",
+   "event": "7rocky/seccon-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/%E3%81%AF%E3%82%84%E3%81%B6%E3%81%95/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/cryptography-1-2-3/",
+   "event": "7rocky/sekaictf",
+   "dir": "crypto",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/noisy-crc/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/sekaictf/play-to-earn/",
+   "event": "7rocky/sekaictf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/teamitaly-ctf/",
+   "event": "7rocky/teamitaly-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://7rocky.github.io/en/ctf/other/teamitaly-ctf/big-rsa/",
+   "event": "7rocky/teamitaly-ctf",
+   "dir": "misc",
+   "year": "2026"
+  },
+  {
+   "url": "https://blog.arkark.dev/2025/05/30/alpaca-mark",
+   "event": "arkark/alpaca-mark",
+   "dir": "web",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.arkark.dev/2025/09/08/asisctf-quals",
+   "event": "arkark/ASISCTF-Quals-2025",
+   "dir": "web",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.arkark.dev/2025/12/26/etag-length-leak",
+   "event": "arkark/etag-length-leak",
+   "dir": "web",
+   "year": "2025"
+  },
+  {
+   "url": "https://blog.arkark.dev/2026/03/08/seccon-finals",
+   "event": "arkark/SECCON-Finals-2026",
+   "dir": "web",
+   "year": "2026"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "qid": "demo-ws",
+ "archives": [
+  {
+   "contentId": "deba5795cf9c3a3e0809da629691ceb1c912a7ee9dc50edfdea91886f9c2ffa6",
+   "zip": "demo-ws_evidence_20261122-2146.zip",
+   "zipSha256": "4f7c61d2b238b2119531323fe87ee9e49a2e92a8b0a3191d28b0de51ca011a2b",
+   "at": "2026-11-22T13:46:07.677Z",
+   "fileCount": 6,
+   "totalBytes": 2311,
+   "forced": false
+  }
+ ],
+ "updatedAt": "2026-11-22T13:46:07.677Z"
+}

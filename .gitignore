@@ -1,0 +1,21 @@
+# 密钥与本地状态（绝不入库）
+.env
+*.env
+!*.env.example
+
+# 运行时产物
+workspace/
+*.log
+raw_runs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# 编辑器/系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

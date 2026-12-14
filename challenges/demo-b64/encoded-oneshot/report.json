@@ -1,0 +1,37 @@
+{
+ "verdicts": [
+  {
+   "target": "encoded.txt",
+   "depth": 0,
+   "module": "encchain",
+   "technique": "encoded-payload",
+   "present": true,
+   "confidence": 1.0,
+   "evidence": [
+    "最可能编码: base64 (置信 0.8)",
+    "解码链(1 层): base64"
+   ],
+   "artifacts": [
+    "..\\challenges\\demo-b64\\encoded-oneshot\\r1\\001-enc-base64-encoded.txt.txt"
+   ],
+   "error": null
+  },
+  {
+   "target": "encoded.txt",
+   "depth": 0,
+   "module": "carve",
+   "technique": "embedded-file",
+   "present": false,
+   "confidence": 0.9,
+   "evidence": [
+    "未发现嵌入文件 magic"
+   ],
+   "artifacts": [],
+   "error": null
+  }
+ ],
+ "artifact_count": 2,
+ "flags": [
+  "flag{ctfa_smoke_2026_end2end}"
+ ]
+}

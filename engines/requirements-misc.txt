@@ -1,0 +1,6 @@
+# OneShot-Misc 可选依赖(缺了对应模块优雅降级, 不影响其它模块)
+# 安装: python -m pip install -r requirements-misc.txt
+Pillow>=10.0        # qrdecode: 图像载入(pyzbar 配套)
+pyzbar>=0.1.9       # qrdecode: QR/条码解码(Windows wheel 自带 zbar dll)
+soundfile>=0.12     # audmorse: mp3/flac 读取兜底(ffmpeg 优先)
+imageio-ffmpeg>=0.5 # audmorse: 自带 ffmpeg 二进制, m4a/aac 等 ffmpeg 面全吃

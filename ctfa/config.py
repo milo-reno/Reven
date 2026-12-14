@@ -36,6 +36,15 @@ class Limits:
     solver_budget_usd: float = 3.0
     round_max: int = 2
     submit_cooldown_s: int = 10
+    slow_grind_min: int = 20      # 零候选慢磨告警阈值（分钟）
+    stall_check_s: int = 60       # 看门狗检查间隔（秒）
+
+
+@dataclass
+class Engines:
+    enabled: bool = True
+    oneshot_budget: int = 800     # web 引擎单题请求预算
+    timeout_min: int = 8
 
 
 @dataclass
@@ -48,6 +57,7 @@ class Config:
     providers: dict[str, Provider] = field(default_factory=dict)
     lineup: list[dict] = field(default_factory=list)
     limits: Limits = field(default_factory=Limits)
+    engines: Engines = field(default_factory=Engines)
     deny_tools: list[str] = field(default_factory=list)
 
     @classmethod
@@ -68,6 +78,7 @@ class Config:
             providers=providers,
             lineup=raw.get("lineup") or [],
             limits=limits,
+            engines=Engines(**(raw.get("engines") or {})),
             deny_tools=raw.get("deny_tools") or [],
         )
 

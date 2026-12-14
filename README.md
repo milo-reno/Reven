@@ -11,11 +11,13 @@
 
 ## 特性
 
-- **多 solver 赛跑**：每题 N 路并发（不同 provider/模型），`FIRST_COMPLETED` 拿旗即停其余，失败题带已证伪清单续派
+- **双轨赛跑**：每题同时起 **LLM solver ×N + 确定性引擎轨**，先出合法 flag 者胜、其余自动停。引擎轨零 LLM 成本（实测两层编码题 2 秒解出），LLM 挂/限流/没额度时它兜底
 - **任意模型**：provider 注册表注入 `ANTHROPIC_BASE_URL/AUTH_TOKEN`，Claude / GLM / Kimi / DeepSeek / OpenRouter 等 Anthropic 兼容端点均可混跑
 - **Web 控制台**：题目栏 + 赛跑实时流（思考/工具调用逐条滚动）+ 事件流 + 成本统计，WebSocket 推送、断线重连
 - **平台适配**：CTFd / NSSCTF / GZCTF / 通用适配器（`host/ctf.mjs`，CDP 浏览器驱动），自动拉题分类、下附件、提交轮询判定
-- **纪律内建**：flag 五检双保险、死路黑板、证据落盘、断点续跑、成本记账、破坏性命令黑名单
+- **军工级 flag 质量门**：三档严格度、信任头+变形头、占位符黑名单（`flag{uuid}` 不算）、CSS/JS 形态拒收、拆半拼合、三段式拼合、b64/UTF-7 过滤器回显解码
+- **指纹复用**：解出的题回写首页指纹（title/token）+ 打法；同型题重部署开跑即命中，省盲扫
+- **纪律内建**：flag 五检双保险、死路黑板、证据落盘、断点续跑、成本记账、慢磨看门狗、破坏性命令黑名单
 
 ## 架构
 
@@ -23,15 +25,19 @@
 ctfa (Python 编排层)
  ├─ 平台层  platforms/dsplatform.py → node host/ctf.mjs（nssctf/ctfd/gzctf/generic 适配器）
  │                                    race 拉题分类下附件 / submit 提交并轮询判定
- ├─ Solver  claude_agent_sdk.query() × N（不同 provider 赛跑）
- │    ├─ 系统提示词 = persona 改造 + roles/ctf-solver.md 全文 + 本机事实附录
- │    ├─ 判出题型 → 自己读 dsh-ctf-mode/prompts/<类型>.md
- │    ├─ 工具：Bash 调 bin/*.mjs（triage/ctfgrep/kb/decode/dict/bb/flagcheck…）
- │    │        + 全量 python venv（pwntools/z3/…）+ WSL Kali
- │    └─ env 注入 ANTHROPIC_BASE_URL/AUTH_TOKEN → 任意 Anthropic 兼容端点
- ├─ 赛跑  asyncio.wait(FIRST_COMPLETED) → 合法 flag → cancel 其余 → 提交
- ├─ 终检  flagcheck_runner 五检（防 solver 幻觉 flag）→ ctf.mjs submit
- └─ 状态  workspace/_ctfa_state.json（断点续跑跳过已解题）+ exp/<qid>/RESULT 契约
+ ├─ 赛跑    每题并发多路（先到先得，其余取消）
+ │    ├─ LLM 轨  claude_agent_sdk.query() × N（不同 provider/模型）
+ │    │    ├─ 系统提示词 = persona 改造 + roles/ctf-solver.md 全文 + 本机事实附录
+ │    │    ├─ 判出题型 → 自己读 dsh-ctf-mode/prompts/<类型>.md
+ │    │    ├─ 工具：Bash 调 bin/*.mjs（triage/ctfgrep/kb/decode/dict/bb/flagcheck…）
+ │    │    └─ env 注入 ANTHROPIC_BASE_URL/AUTH_TOKEN → 任意 Anthropic 兼容端点
+ │    └─ 引擎轨  engines/（零 LLM 成本，确定性）
+ │         ├─ Web 题（题面含 URL）→ OneShot 13 模块（auth/read/srcsolve/xxe/deser/ssti/
+ │         │     upload/sqli/rce/logic/shellmine/headerchain/ssrf，301 单测）
+ │         └─ 附件题（misc/crypto/forensics）→ oneshot_misc 8 模块（zipfake/zipcrack/
+ │               encchain/qrdecode/imgmeta/lsb/carve/pcap）
+ ├─ 终检    flags.py 质量门（三档/占位符/CSS-JS 拒收/拆半拼合）+ flagcheck_runner 五检
+ └─ 状态    workspace/_ctfa_state.json（断点续跑）+ _known_db.json（指纹库）+ exp/<qid>/ 契约
 ```
 
 ## 快速开始
@@ -60,6 +66,7 @@ python -m ctfa.cli status                               # 状态与成本
 | `static/` | Web 控制台（单文件，零构建链） |
 | `dsh-ctf-mode/` | 模式 bundle：bin/ 55 个零依赖工具、prompts/ 13 篇题型卡、roles/ 3 张角色卡、kb/ 463 篇知识库、refs/ 124 篇参考、dicts/ 17 个字典 |
 | `host/` | 平台宿主脚本 `ctf.mjs` / `cdpctl.mjs` / `liveview.mjs` |
+| `engines/` | 确定性解题引擎（思路参考 [sidera](https://github.com/WoolongPechs/sidera)，详见下文）：`oneshot/`（Web 13 模块）、`oneshot_misc/`（附件题 8 模块）|
 | `tools/` | CDP 原语（页面执行 JS / 截图） |
 | `challenges/` | 示例题目（base64 / 多层编码 / 凯撒 / XOR） |
 

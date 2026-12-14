@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "target": "..\\challenges\\demo-b64\\encoded.txt",
+  "duration": 0.034,
+  "modules_whitelist": null
+ },
+ "artifacts": [
+  {
+   "path": "..\\challenges\\demo-b64\\encoded.txt",
+   "sha256": "3c064b5c296be663fe773c3d9d206d43a13b285bed7c4facdd12f9e0f61eccdc",
+   "depth": 0,
+   "source": "input",
+   "modules_ran": [
+    "carve",
+    "encchain"
+   ],
+   "verdicts": [
+    {
+     "module": "encchain",
+     "technique": "encoded-payload",
+     "present": true,
+     "confidence": 1.0,
+     "evidence": [
+      "最可能编码: base64 (置信 0.8)",
+      "解码链(1 层): base64"
+     ],
+     "artifacts": [
+      "..\\challenges\\demo-b64\\encoded-oneshot\\r1\\001-enc-base64-encoded.txt.txt"
+     ],
+     "notes": {
+      "chain": [
+       "base64"
+      ],
+      "final_printable": 1.0
+     },
+     "error": null
+    },
+    {
+     "module": "carve",
+     "technique": "embedded-file",
+     "present": false,
+     "confidence": 0.9,
+     "evidence": [
+      "未发现嵌入文件 magic"
+     ],
+     "artifacts": [],
+     "notes": {},
+     "error": null
+    }
+   ]
+  },
+  {
+   "path": "..\\challenges\\demo-b64\\encoded-oneshot\\r1\\001-enc-base64-encoded.txt.txt",
+   "sha256": "55cfee254b21c6d3c20ee436737ddf2973945fad4a3c9791ce3f4631abb70cbe",
+   "depth": 1,
+   "source": "encchain",
+   "modules_ran": [],
+   "verdicts": []
+  }
+ ]
+}

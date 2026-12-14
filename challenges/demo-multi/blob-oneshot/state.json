@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "target": "..\\challenges\\demo-multi\\blob.txt",
+  "duration": 0.01,
+  "modules_whitelist": null
+ },
+ "artifacts": [
+  {
+   "path": "..\\challenges\\demo-multi\\blob.txt",
+   "sha256": "3c06e6822f09f79159c1f06be77e0d0aa66b1f94aecb67e1aefb4a8718ac2bd1",
+   "depth": 0,
+   "source": "input",
+   "modules_ran": [
+    "carve",
+    "encchain"
+   ],
+   "verdicts": [
+    {
+     "module": "encchain",
+     "technique": "encoded-payload",
+     "present": false,
+     "confidence": 0.9,
+     "evidence": [
+      "无可识别编码特征"
+     ],
+     "artifacts": [],
+     "notes": {},
+     "error": null
+    },
+    {
+     "module": "carve",
+     "technique": "embedded-file",
+     "present": false,
+     "confidence": 0.9,
+     "evidence": [
+      "未发现嵌入文件 magic"
+     ],
+     "artifacts": [],
+     "notes": {},
+     "error": null
+    }
+   ]
+  }
+ ]
+}

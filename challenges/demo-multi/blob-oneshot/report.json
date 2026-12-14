@@ -1,0 +1,32 @@
+{
+ "verdicts": [
+  {
+   "target": "blob.txt",
+   "depth": 0,
+   "module": "encchain",
+   "technique": "encoded-payload",
+   "present": false,
+   "confidence": 0.9,
+   "evidence": [
+    "无可识别编码特征"
+   ],
+   "artifacts": [],
+   "error": null
+  },
+  {
+   "target": "blob.txt",
+   "depth": 0,
+   "module": "carve",
+   "technique": "embedded-file",
+   "present": false,
+   "confidence": 0.9,
+   "evidence": [
+    "未发现嵌入文件 magic"
+   ],
+   "artifacts": [],
+   "error": null
+  }
+ ],
+ "artifact_count": 1,
+ "flags": []
+}

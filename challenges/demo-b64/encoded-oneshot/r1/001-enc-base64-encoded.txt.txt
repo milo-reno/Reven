@@ -1,0 +1,1 @@
+flag{ctfa_smoke_2026_end2end}

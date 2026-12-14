@@ -33,6 +33,14 @@ limits:
   solver_budget_usd: 3.0     # 单 solver 预算上限
   round_max: 2               # 失败题重试轮数上限（第 2 轮带已证伪清单续派）
   submit_cooldown_s: 10      # 同题两次提交最小间隔（防封号）
+  slow_grind_min: 20         # 零候选慢磨告警（分钟，看门狗）
+  stall_check_s: 60          # 看门狗检查间隔（秒）
+
+# 引擎轨：OneShot（web）/ oneshot_misc（附件题）作为零 LLM 成本 solver 并入赛跑
+engines:
+  enabled: true
+  oneshot_budget: 800        # web 引擎单题请求预算（请求数上限，非并发压测）
+  timeout_min: 8
 
 # 权限：solver 走 bypassPermissions（原模式纪律靠提示词 + bin 闸门脚本），只挡破坏性命令
 deny_tools:

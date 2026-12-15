@@ -1,6 +1,6 @@
-"""ctfa Web 控制台：FastAPI + WebSocket 实时推送。与 orchestrator 共享同一 asyncio 循环。
+"""reven Web 控制台：FastAPI + WebSocket 实时推送。与 orchestrator 共享同一 asyncio 循环。
 
-  python -m ctfa.cli serve --port 8600  →  http://127.0.0.1:8600
+  python -m reven.cli serve --port 8600  →  http://127.0.0.1:8600
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def create_app() -> FastAPI:
     browser = BrowserManager(cfg)
     orch = Orchestrator(cfg, assets, None, state, bus=bus)  # platform 在 run 时注入
 
-    app = FastAPI(title="ctfa console")
+    app = FastAPI(title="reven console")
     run_task: asyncio.Task | None = None
 
     def set_platform(url: str | None, local_dir: str | None, adapter: str | None = None):

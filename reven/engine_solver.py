@@ -6,7 +6,7 @@
   - misc/crypto/forensics 附件题 → engines/oneshot_misc（zipfake/zipcrack/encchain/qrdecode/
     imgmeta/lsb/carve/pcap）
 
-引擎输出统一经 ctfa.flags 质量门二次过滤，防引擎误报。
+引擎输出统一经 reven.flags 质量门二次过滤，防引擎误报。
 """
 from __future__ import annotations
 
@@ -45,7 +45,82 @@ def _decode(b: bytes) -> str:
     return b.decode("utf-8", errors="replace")
 
 
+_EVENT_LABEL = {
+    "module_start": "▶ 模块开始",
+    "module_done": "✓ 模块完成",
+    "finding": "★ 发现",
+    "flag": "⚑ FLAG 命中",
+    "state": "◆ 状态交接",
+    "cancel": "⏹ 取消",
+    "budget": "⛔ 预算耗尽",
+    "done": "■ 扫描结束",
+}
+
+
+def _fmt_event(evt: dict) -> str:
+    """把引擎 NDJSON 事件格式化成人读一行（推给控制台事件流）。"""
+    t = evt.get("type", "?")
+    mod = evt.get("module", "")
+    label = _EVENT_LABEL.get(t, t)
+    data = evt.get("data") or {}
+    bits: list[str] = []
+    for k, v in data.items():
+        s = str(v)
+        if len(s) > 120:
+            s = s[:120] + "…"
+        bits.append(f"{k}={s}")
+    head = f"[{label}{('·' + mod) if mod else ''}]"
+    return head + (" " + " ".join(bits) if bits else "")
+
+
+async def _run_stream(argv: list[str], cwd: Path, timeout: int,
+                      log_cb=None, tag: str = "engine") -> tuple[int, str, dict | None]:
+    """流式执行引擎：逐行读 stdout；NDJSON 事件转 log_cb，末行 type=result 收集为结果。"""
+    proc = await asyncio.create_subprocess_exec(
+        *argv, cwd=str(cwd),
+        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+    )
+    raw: list[str] = []
+    result: dict | None = None
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + timeout
+    try:
+        while True:
+            remain = deadline - loop.time()
+            if remain <= 0:
+                raise asyncio.TimeoutError
+            line = await asyncio.wait_for(proc.stdout.readline(), timeout=remain)
+            if not line:
+                break
+            text = _decode(line).rstrip("\r\n")
+            if not text.strip():
+                continue
+            raw.append(text)
+            evt = None
+            if text.lstrip().startswith("{"):
+                try:
+                    evt = json.loads(text)
+                except json.JSONDecodeError:
+                    evt = None
+            if isinstance(evt, dict) and evt.get("type"):
+                if evt["type"] == "result":
+                    result = evt.get("data") or evt
+                    if log_cb:
+                        log_cb("tool", f"[{tag}] 扫描完成")
+                elif log_cb:
+                    log_cb("tool", f"[{tag}] {_fmt_event(evt)}")
+            elif log_cb:
+                log_cb("tool", f"[{tag}] {text[:400]}")
+    except asyncio.TimeoutError:
+        proc.kill()
+        await proc.wait()
+        return 124, "\n".join(raw), result
+    await proc.wait()
+    return proc.returncode or 0, "\n".join(raw), result
+
+
 async def _run(argv: list[str], cwd: Path, timeout: int, log_cb=None, tag: str = "engine") -> tuple[int, str]:
+    """一次性执行（无事件流协议的引擎用）。"""
     proc = await asyncio.create_subprocess_exec(
         *argv, cwd=str(cwd),
         stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
@@ -58,8 +133,9 @@ async def _run(argv: list[str], cwd: Path, timeout: int, log_cb=None, tag: str =
                 break
             text = _decode(chunk)
             buf.append(text)
-            if log_cb:
-                log_cb("tool", f"[{tag}] {text.strip()[:400]}")
+            for ln in text.splitlines():
+                if ln.strip() and log_cb:
+                    log_cb("tool", f"[{tag}] {ln.strip()[:400]}")
     except asyncio.TimeoutError:
         proc.kill()
         return 124, "".join(buf)
@@ -112,14 +188,17 @@ async def run_engine(cfg: Config, assets: ModeAssets, chal: Challenge,
         if not m:
             return None
         url = m.group(0).rstrip(".,;；。，")
+        # --events：stdout 逐行 NDJSON 事件流（module/finding/flag/…），末行 type=result
         argv = ["python", "-m", "oneshot", "-u", url,
-                "--budget", str(cfg.engines.oneshot_budget), "--json",
+                "--budget", str(cfg.engines.oneshot_budget), "--events",
                 "--dump", str(wd / "engine")]
-        code, out = await _run(argv, edir, timeout, log_cb, tag="oneshot")
-        data = _find_json(out)
+        code, out, evt = await _run_stream(argv, edir, timeout, log_cb, tag="oneshot")
+        # evt 即末行 type=result 的 data（ScanResult.to_dict()）；兜底从原始输出里捞
+        data = evt or _find_json(out)
         flags = [f.get("flag", "") for f in (data.get("flags") or []) if isinstance(f, dict)]
         flags = [f for f in flags if pol.looks_like(f)]
-        summary = f"oneshot: modules={','.join(data.get('modules_run') or [])[:200]} ok={data.get('ok')} err={str(data.get('error'))[:100]}"
+        summary = (f"oneshot: modules={','.join(data.get('modules_run') or [])[:200]} "
+                   f"ok={data.get('ok')} err={str(data.get('error'))[:100]}")
         if flags:
             return _common_result("engine:oneshot", "solved", flags[0], summary, out)
         return _common_result("engine:oneshot", "blocked", None, summary, out)

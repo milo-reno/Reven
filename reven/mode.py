@@ -128,5 +128,5 @@ async def asyncio_sh(argv: list[str], timeout: int = 900, env: dict | None = Non
 
 
 def die(msg: str) -> None:
-    print(f"[ctfa] {msg}", file=sys.stderr)
+    print(f"[reven] {msg}", file=sys.stderr)
     sys.exit(1)

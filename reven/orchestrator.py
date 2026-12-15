@@ -17,7 +17,7 @@ from .platforms.base import Challenge, PlatformAdapter, safe_workdir
 from .solver import SolverResult, run_solver
 from .state import State
 
-log = logging.getLogger("ctfa")
+log = logging.getLogger("reven")
 
 
 class Orchestrator:

@@ -1,7 +1,7 @@
 """浏览器管理：ctf.mjs 是 CDP 浏览器驱动，前置条件 = 受控 Chromium（调试端口）在线 + 平台登录态。
 
 本模块负责：探测/拉起受控浏览器（Edge 兜底，Chrome 缺失时）、doctor 自检。
-9222 被无关 App 占用是实测坑（com.sunrun.shell WebView），所以 ctfa 默认用 9335 并以
+9222 被无关 App 占用是实测坑（com.sunrun.shell WebView），所以 reven 默认用 9335 并以
 CTF_CDP 环境变量传给 ctf.mjs（ctf.mjs 已支持该覆盖）。
 """
 from __future__ import annotations

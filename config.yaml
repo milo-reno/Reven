@@ -1,4 +1,4 @@
-# ctfa 编排层配置。模式资产（bin/roles/prompts/kb）都在 mode_root，按绝对路径引用，不复制。
+# Reven 编排层配置。模式资产（bin/roles/prompts/kb）都在 mode_root，按绝对路径引用，不复制。
 
 mode_root: "D:\\AI\\dsh\\dsh-ctf-mode"        # CTF 一把梭 bundle 本体
 ctf_mjs: "D:\\AI\\dsh\\ctf.mjs"               # 平台宿主脚本（nssctf/ctfd/gzctf/generic 适配器）
@@ -8,7 +8,7 @@ venv_python: "D:\\AI\\dsh\\ctf-venv\\Scripts\\python.exe"  # 全量 python（pwn
 workspace_root: "D:\\ctf\\ctfagent\\workspace"
 
 # 受控浏览器（CDP）：ctf.mjs 拉题/提交走浏览器。9222 常被无关 App 占用，默认 9335；
-# ctfa 会自动用 Chrome/Edge + ~/.dsh/mcp-chrome profile 拉起，登录态复用
+# Reven 会自动用 Chrome/Edge + ~/.dsh/mcp-chrome profile 拉起，登录态复用
 cdp_port: 9335
 
 # provider 注册表：每项生成 env 覆盖注入 solver 进程（Anthropic 兼容端点）。

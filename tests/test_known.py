@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from ctfa.known import KnownDB, match_sig, page_sig
+from reven.known import KnownDB, match_sig, page_sig
 
 
 class TestSig(unittest.TestCase):

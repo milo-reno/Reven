@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from ctfa.flags import (FlagPolicy, b64_decode_blobs, extract_all, extract_candidates,
+from reven.flags import (FlagPolicy, b64_decode_blobs, extract_all, extract_candidates,
                         find_fragments, frag_middles, join_fragments, join_three_part,
                         looks_like_flag)
 

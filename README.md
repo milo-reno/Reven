@@ -1,7 +1,7 @@
-# ctfa — CTF 一把梭 · Claude Code 底座编排层
+# Reven — 突破边界 · CTF 解题 Agent 编排层
 
-[![stars](https://img.shields.io/github/stars/milo-reno/dsh-renoctf?style=flat-square)](https://github.com/milo-reno/dsh-renoctf/stargazers)
-[![license](https://img.shields.io/github/license/milo-reno/dsh-renoctf?style=flat-square)](LICENSE)
+[![stars](https://img.shields.io/github/stars/milo-reno/reven?style=flat-square)](https://github.com/milo-reno/reven/stargazers)
+[![license](https://img.shields.io/github/license/milo-reno/reven?style=flat-square)](LICENSE)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-green?style=flat-square)
 
@@ -22,7 +22,7 @@
 ## 架构
 
 ```
-ctfa (Python 编排层)
+reven (Python 编排层)
  ├─ 平台层  platforms/dsplatform.py → node host/ctf.mjs（nssctf/ctfd/gzctf/generic 适配器）
  │                                    race 拉题分类下附件 / submit 提交并轮询判定
  ├─ 赛跑    每题并发多路（先到先得，其余取消）
@@ -37,7 +37,7 @@ ctfa (Python 编排层)
  │         └─ 附件题（misc/crypto/forensics）→ oneshot_misc 8 模块（zipfake/zipcrack/
  │               encchain/qrdecode/imgmeta/lsb/carve/pcap）
  ├─ 终检    flags.py 质量门（三档/占位符/CSS-JS 拒收/拆半拼合）+ flagcheck_runner 五检
- └─ 状态    workspace/_ctfa_state.json（断点续跑）+ _known_db.json（指纹库）+ exp/<qid>/ 契约
+ └─ 状态    workspace/_reven_state.json（断点续跑）+ _known_db.json（指纹库）+ exp/<qid>/ 契约
 ```
 
 ## 快速开始
@@ -49,20 +49,20 @@ pip install -r requirements.txt
 copy .env.example .env        # 填 provider key（未配 key 的 provider 自动跳过）
 
 # Web 控制台（推荐）：http://127.0.0.1:8600
-python -m ctfa.cli serve
+python -m reven.cli serve
 #   页面上填平台 URL / 适配器 / 本地目录 → 点开始，实时看赛跑流与提交结果
 
 # 纯 CLI 等价用法
-python -m ctfa.cli solve --dir challenges\demo-b64      # 本地题目
-python -m ctfa.cli run --url https://ctf.example.com    # 打真实比赛
-python -m ctfa.cli status                               # 状态与成本
+python -m reven.cli solve --dir challenges\demo-b64      # 本地题目
+python -m reven.cli run --url https://ctf.example.com    # 打真实比赛
+python -m reven.cli status                               # 状态与成本
 ```
 
 ## 仓库结构
 
 | 路径 | 内容 |
 |---|---|
-| `ctfa/` | 编排层源码（solver / orchestrator / platforms / browser / web / state） |
+| `reven/` | 编排层源码（solver / orchestrator / platforms / browser / web / state） |
 | `static/` | Web 控制台（单文件，零构建链） |
 | `dsh-ctf-mode/` | 模式 bundle：bin/ 55 个零依赖工具、prompts/ 13 篇题型卡、roles/ 3 张角色卡、kb/ 463 篇知识库、refs/ 124 篇参考、dicts/ 17 个字典 |
 | `host/` | 平台宿主脚本 `ctf.mjs` / `cdpctl.mjs` / `liveview.mjs` |

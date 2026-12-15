@@ -1,8 +1,8 @@
-"""ctfa 命令行入口。
+"""reven 命令行入口。
 
-  ctfa run  --url <平台> [--adapter nssctf|ctfd|gzctf|generic] [--only id1,id2]  打一场比赛
-  ctfa solve --dir <题目目录> [--desc "题面"]                                    本地单题/多题
-  ctfa status                                                                   查看状态与成本
+  reven run  --url <平台> [--adapter nssctf|ctfd|gzctf|generic] [--only id1,id2]  打一场比赛
+  reven solve --dir <题目目录> [--desc "题面"]                                    本地单题/多题
+  reven status                                                                   查看状态与成本
 """
 import argparse
 import asyncio
@@ -29,7 +29,7 @@ def _setup(verbose: bool) -> Config:
     load_dotenv(PROJECT_ROOT)
     cfg = Config.load(PROJECT_ROOT / "config.yaml")
     if not cfg.mode_root.exists():
-        sys.exit(f"[ctfa] mode_root 不存在: {cfg.mode_root}")
+        sys.exit(f"[reven] mode_root 不存在: {cfg.mode_root}")
     return cfg
 
 
@@ -70,13 +70,13 @@ def cmd_status(args: argparse.Namespace) -> int:
 def cmd_serve(args: argparse.Namespace) -> int:
     cfg = _setup(args.verbose)
     from .web import serve
-    print(f"[ctfa] 控制台: http://{args.host}:{args.port}")
+    print(f"[reven] 控制台: http://{args.host}:{args.port}")
     serve(args.host, args.port)
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(prog="ctfa", description="CTF 一把梭编排层（Claude Code 为底座）")
+    ap = argparse.ArgumentParser(prog="reven", description="CTF 一把梭编排层（Claude Code 为底座）")
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("-v", "--verbose", action="store_true", help="DEBUG 日志")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -104,7 +104,7 @@ def main() -> int:
     try:
         return args.func(args)
     except KeyboardInterrupt:
-        print("\n[ctfa] 中断（状态已落盘，重跑会跳过已解题）")
+        print("\n[reven] 中断（状态已落盘，重跑会跳过已解题）")
         return 130
 
 

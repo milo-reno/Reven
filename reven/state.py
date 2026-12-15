@@ -1,4 +1,4 @@
-"""赛跑状态持久化：<workspace_root>/_ctfa_state.json。断点续跑跳过已 solved/submitted。"""
+"""赛跑状态持久化：<workspace_root>/_reven_state.json。断点续跑跳过已 solved/submitted。"""
 import json
 import time
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 
 class State:
     def __init__(self, workspace_root: Path):
-        self.path = workspace_root / "_ctfa_state.json"
+        self.path = workspace_root / "_reven_state.json"
         self.data: dict = {"challenges": {}, "total_cost_usd": 0.0}
         workspace_root.mkdir(parents=True, exist_ok=True)
         if self.path.exists():

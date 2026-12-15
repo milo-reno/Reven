@@ -1,10 +1,10 @@
 # 部署与依赖
 
-本仓库 = **ctfa 编排层源码 + CTF 一把梭 bundle + 平台宿主脚本**。
+本仓库 = **Reven 编排层源码 + CTF 一把梭 bundle + 平台宿主脚本**。
 
 | 仓库内目录 | 内容 |
 |---|---|
-| `ctfa/` `static/` `tools/` | 编排层（Python + 单文件 Web 控制台） |
+| `reven/` `static/` `tools/` | 编排层（Python + 单文件 Web 控制台） |
 | `dsh-ctf-mode/` | 模式 bundle：工具脚本（`bin/` 55 个零依赖 node）、题型卡（`prompts/` 13 篇）、角色卡（`roles/`）、知识库（`kb/`）、参考（`refs/`）、字典（`dicts/` 17 个） |
 | `host/` | 平台宿主脚本 `ctf.mjs`（nssctf/ctfd/gzctf/generic 适配器）+ `cdpctl.mjs` + `liveview.mjs` |
 
@@ -20,7 +20,7 @@ git clone https://github.com/milo-reno/dsh-renoctf.git
 # 2. 归位（按原路径）
 #    - dsh-ctf-mode/  →  D:\AI\dsh\dsh-ctf-mode\
 #    - host/*.mjs     →  D:\AI\dsh\
-#    - 其余（ctfa/、config.yaml 等）→ D:\ctf\ctfagent\
+#    - 其余（reven/、config.yaml 等）→ D:\ctf\ctfagent\
 # 3. venv（二选一）
 python -m venv D:\AI\dsh\ctf-venv
 D:\AI\dsh\ctf-venv\Scripts\pip install pwntools z3-solver pycryptodome gmpy2 sympy capstone ropper pillow numpy pymupdf py7zr sqlmap volatility3 zstandard
@@ -29,7 +29,7 @@ D:\AI\dsh\ctf-venv\Scripts\pip install pwntools z3-solver pycryptodome gmpy2 sym
 cd D:\ctf\ctfagent && pip install -r requirements.txt
 copy .env.example .env        # 填 provider key（如 DEEPSEEK_API_KEY=）
 # 5. 启动
-python -m ctfa.cli serve      # http://127.0.0.1:8600
+python -m reven.cli serve      # http://127.0.0.1:8600
 ```
 
 ## 方式 B：自定义路径
@@ -43,7 +43,7 @@ grep -rl "D:\\\\AI\\\\dsh\\\\dsh-ctf-mode" dsh-ctf-mode | xargs sed -i 's|D:\\\\
 
 ## 首次使用（平台登录）
 
-ctfa 的受控浏览器使用独立 profile（`~/.dsh/mcp-chrome`），与日常浏览器登录态**不互通**：
+Reven 的受控浏览器使用独立 profile（`~/.dsh/mcp-chrome`），与日常浏览器登录态**不互通**：
 
 1. 控制台填平台 URL → 点「🌐 浏览器」→ 在弹出的窗口登录平台
 2. 点「✓ 检查登录」确认（显示受控浏览器实时截图与登录判定）

@@ -1,4 +1,4 @@
-"""本地题目目录适配器：ctfa solve --dir <题目目录>，离线调试/单题直跑。"""
+"""本地题目目录适配器：reven solve --dir <题目目录>，离线调试/单题直跑。"""
 from __future__ import annotations
 
 from pathlib import Path

@@ -1,5 +1,9 @@
 # Reven — 突破边界 · CTF 解题 Agent 编排层
 
+[![award](https://img.shields.io/badge/%F0%9F%8F%86%20%E5%85%A8%E5%9B%BD%E4%B8%80%E7%AD%89%E5%A5%96-%E9%A6%96%E5%B1%8A%20CCF%20%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%99%BA%E8%83%BD%E6%8C%91%E6%88%98%E8%B5%9B%E6%9A%A8%E4%BA%AC%E5%8D%8E%E6%9D%AF%20TPCTF%20%E6%99%BA%E8%83%BD%E4%BD%93%E8%B5%9B%E9%81%93-orange?style=flat-square)](#)
+
+🏆 **首届 CCF 网络安全智能挑战赛暨京华杯 TPCTF 智能体赛道 · 全国一等奖**
+
 [![stars](https://img.shields.io/github/stars/milo-reno/reven?style=flat-square)](https://github.com/milo-reno/reven/stargazers)
 [![license](https://img.shields.io/github/license/milo-reno/reven?style=flat-square)](LICENSE)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square)
